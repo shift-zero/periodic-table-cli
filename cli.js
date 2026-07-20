@@ -261,7 +261,7 @@ function cmdStats() {
 }
 
 function cmdVersion() {
-  console.log(`periodic v${ONTOLOGY.version}`);
+  console.log('periodic v1.0.0 (@shift-zero/periodic-table-cli)');
   console.log(DIM('Software Periodic Table — 115 elements, 6 families'));
   console.log(DIM('Based on NullLabTests/software-periodic-table'));
 }

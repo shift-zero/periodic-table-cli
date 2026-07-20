@@ -1,10 +1,13 @@
 {
-  "name": "periodic-table-cli",
-  "version": "0.1.0",
+  "name": "@shift-zero/periodic-table-cli",
+  "version": "1.0.0",
   "description": "CLI for the Software Periodic Table — 115 recurring software elements for composition-over-generation coding",
   "main": "cli.js",
   "bin": {
     "periodic": "./cli.js"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "scripts": {
     "periodic": "node cli.js",

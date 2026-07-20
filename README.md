@@ -9,13 +9,13 @@ This CLI gives you instant access to the Periodic Table: search elements, explor
 ## Install
 
 ```bash
-npm install -g periodic-table-cli
+npm install -g @shift-zero/periodic-table-cli
 ```
 
 Or run directly:
 
 ```bash
-npx periodic-table-cli list
+npx @shift-zero/periodic-table-cli list
 ```
 
 ## Usage
