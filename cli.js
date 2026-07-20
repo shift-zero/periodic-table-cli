@@ -238,6 +238,28 @@ function cmdPlan() {
   console.log(DIM('  over reimplementing the same patterns from scratch.'));
 }
 
+function cmdStats() {
+  console.log(BOLD('\n  Periodic Table Statistics\n'));
+  console.log(`  ${'Total elements:'.padEnd(20)} ${BOLD(String(elements.length))}`);
+  console.log(`  ${'Families:'.padEnd(20)} ${BOLD(String(families.length))}`);
+
+  const famOrder = ['objects', 'properties', 'actions', 'interfaces', 'intelligence', 'rules'];
+  for (const famId of famOrder) {
+    const fam = families.find((f) => f.id === famId);
+    const count = byFamily[famId] ? byFamily[famId].length : 0;
+    const color = FAMILY_COLORS[famId] || ((s) => s);
+    const pct = ((count / elements.length) * 100).toFixed(1);
+    console.log(`    ${color(fam ? fam.name.padEnd(16) : famId)} ${String(count).padStart(3)} elements (${pct}%)`);
+  }
+
+  // Find longest descriptions
+  const byDescLen = [...elements].sort((a, b) => b.description.length - a.description.length);
+  console.log(DIM(`\n  Longest description: ${byDescLen[0].symbol} — ${byDescLen[0].name}`));
+
+  // Source
+  console.log(DIM('\n  Source: github.com/NullLabTests/software-periodic-table'));
+}
+
 function cmdVersion() {
   console.log(`periodic v${ONTOLOGY.version}`);
   console.log(DIM('Software Periodic Table — 115 elements, 6 families'));
@@ -255,6 +277,7 @@ function cmdHelp() {
   console.log('    compose <desc>   Suggest atoms for a feature description');
   console.log('    plan             Show the composition plan schema');
   console.log('    families         List all families with counts');
+  console.log('    stats            Show ontology statistics');
   console.log('    version / -v     Show version info');
   console.log('    help / --help    Show this help\n');
   console.log('  Examples:');
@@ -279,6 +302,9 @@ switch (cmd) {
   case 'family':
   case 'families':
     cmdFamily(args.slice(1));
+    break;
+  case 'stats':
+    cmdStats();
     break;
   case 'show':
     cmdShow(args.slice(1));
