@@ -1,0 +1,27 @@
+{
+  "name": "periodic-table-cli",
+  "version": "0.1.0",
+  "description": "CLI for the Software Periodic Table — 115 recurring software elements for composition-over-generation coding",
+  "main": "cli.js",
+  "bin": {
+    "periodic": "./cli.js"
+  },
+  "scripts": {
+    "periodic": "node cli.js",
+    "start": "node cli.js"
+  },
+  "keywords": ["periodic-table", "software", "composition", "ontology", "LLM", "coding-agents"],
+  "author": "shift-zero",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shift-zero/periodic-table-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shift-zero/periodic-table-cli/issues"
+  },
+  "homepage": "https://github.com/shift-zero/periodic-table-cli#readme",
+  "engines": {
+    "node": ">=18"
+  }
+}
